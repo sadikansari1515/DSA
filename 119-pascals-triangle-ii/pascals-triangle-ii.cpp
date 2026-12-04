@@ -1,13 +1,36 @@
+
 class Solution {
 public:
-    vector<int> getRow(int n) {
-        long long i = (long long)n;
-        long long curr = 1;
-        vector<int> ans;
-        for(long long j=0; j<=i; j++) {
-            ans.push_back((int)curr);
-            curr = curr*(i-j)/(j+1);
+    map<pair<int, int>, int> mp;
+
+    int getRowColHelper(int row, int col) {
+        // Base case
+        if (row == 0 || col == 0 || row == col) {
+            return 1;
         }
-        return ans;
+
+        pair<int, int> key = {row, col};
+
+        // Memoization check
+        if (mp.find(key) != mp.end()) {
+            return mp[key];
+        }
+
+        int res = getRowColHelper(row - 1, col - 1)
+                + getRowColHelper(row - 1, col);
+
+        mp[key] = res;
+
+        return res;
+    }
+
+    vector<int> getRow(int rowIndex) {
+        vector<int> res;
+
+        for (int col = 0; col <= rowIndex; col++) {
+            res.push_back(getRowColHelper(rowIndex, col));
+        }
+
+        return res;
     }
 };
