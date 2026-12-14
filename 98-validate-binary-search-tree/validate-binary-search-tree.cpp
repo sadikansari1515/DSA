@@ -1,23 +1,22 @@
 
 class Solution {
 public:
-    long long last = LLONG_MIN;
-    bool isValidBSTHelper(TreeNode* root) {
-        if(root == nullptr) return true;
+    bool isValidBSTHelper(TreeNode* node, long min, long max) {
+        if(node == nullptr) {
+            return true;
+        }
 
-        bool left = isValidBSTHelper(root->left);
-        if(!left) return false;
-
-        if(last != LLONG_MIN && root->val <= last) {
+        if(node->val <= min) {
             return false;
         }
-        last = root->val;
 
-        bool right = isValidBSTHelper(root->right);
-        return right;
+        if(node->val >= max) {
+            return false;
+        }
+
+        return isValidBSTHelper(node->left, min, node->val) && isValidBSTHelper(node->right, node->val, max);
     }
     bool isValidBST(TreeNode* root) {
-        
-        return isValidBSTHelper(root);
+        return isValidBSTHelper(root, LLONG_MIN, LLONG_MAX);
     }
 };
