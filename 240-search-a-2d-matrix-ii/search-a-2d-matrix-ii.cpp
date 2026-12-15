@@ -1,17 +1,24 @@
 class Solution {
 public:
-    bool searchMatrix(vector<vector<int>>& matrix, int target) {
-        int row = 0;
-        int col = matrix[0].size()-1;
-        while(row < matrix.size() && col >= 0) {
-            if(target == matrix[row][col]) {
-                return true;
-            } else if(target > matrix[row][col]) {
-                row++;
-            } else {
-                col--;
-            }
+    bool searchMatrixHelper(vector<vector<int>>& m, int left, int right, int top, int bottom, int target) {
+        if(left > right) {
+            return false;
         }
-        return false;
+        if(top > bottom) {
+            return false;
+        }
+        int mid = left + (right - left) / 2;
+        int r = top;
+        while(r <= bottom && m[r][mid] <= target) {
+            if(m[r][mid] == target) {
+                return true;
+            }
+            r++;
+        }
+
+        return searchMatrixHelper(m, left, mid-1 , r, bottom, target) || searchMatrixHelper(m, mid+1, right , top, r-1, target);
+    }
+    bool searchMatrix(vector<vector<int>>& matrix, int target) {
+        return searchMatrixHelper(matrix, 0, matrix[0].size()-1, 0, matrix.size()-1, target);
     }
 };
